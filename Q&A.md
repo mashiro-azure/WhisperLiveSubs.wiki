@@ -1,6 +1,23 @@
-## Compiling PyAudio / WASAPI loopback device support
+# Compiling PyAudio / WASAPI loopback device support
 At the time of writing, PyAudio 0.2.14 is the latest version on PyPI. It lacks WASAPI loopback device support as an older version of PortAudio is used. Therefore, if users requires WASAPI loopback device support, once must manually compile PortAudio and PyAudio.
-TODO.
 
-## Full-screen subtitles / browser source not updating
+**Requirements:**
+- Visual Studio 2022, with the C++ workload component.
+
+Follow the official instructions from 
+- [portaudio](https://files.portaudio.com/docs/v19-doxydocs/tutorial_start.html) **(follow the Visual Studio guide)** and
+- PyAudio (compilation instructions are in the source's `INSTALL` file, **follow the "Without VCPKG" section, and ignore the building portaudio part**).
+
+## During Compilation
+**portaudio**, compiling should be easy, as long as you pay attention to the guide. 
+
+**PyAudio**, several things should be changed according to your environment.
+- Be careful with your `-I`, `-L` and `-l` arguments. They should point to your portaudio directories. 
+- If you're following the portaudio's Visual Studio Guide, you should put "portaudio_x64" in the `-l` argument.
+- If you're facing LNK2001 / LNK1120: unresolved externals, check if it's using the wrong linker, especially when you're on a 64-bit system.
+    - Example: `'...\\bin\\HostX86\\x86\\link.exe' failed with exit code 1120`
+
+  If so, you can fix this by compiling PyAudio again but with an extra argument `--plat-name=win-amd64`. (Hopefully)
+
+# Full-screen subtitles / browser source not updating
 Due to how the websockets are programmed, only one of them will be connected to the backend at a time. Therefore, please only open either the /subs endpoint in your browser **OR** the browser source and refresh the page.
