@@ -27,6 +27,7 @@ You can now install the new PyAudio library.
 1. Go back to WhisperLiveSubs's folder, activate the virtual environment, like step 4 in the setup guide.
 2. Enter `pip uninstall PyAudio`, and confirm when prompted.
 3. Enter `pip install compiled_PyAudio_wheel.whl`. (TIP: you can drag and drop the wheel file directly onto the terminal to insert its path.)
+4. Copy your compiled `portaudio_x64.dll` to your PyAudio library folder (venv/Lib/site-packages/pyaudio).
 4. You should now have WASAPI loopback device support. 👍
 
 # Full-screen subtitles / browser source not updating
